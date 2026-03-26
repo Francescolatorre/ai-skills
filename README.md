@@ -20,8 +20,20 @@ Structure a discussed plan into milestones optimized for parallel execution. Tur
 
 ## Installation
 
-Copy the skill folder into `~/.claude/skills/`:
+Install a specific skill:
 
 ```bash
-cp -r create-plan ~/.claude/skills/create-plan
+npx skills add Francescolatorre/ai-skills --skill create-plan
+```
+
+Install globally (available across all projects):
+
+```bash
+npx skills add Francescolatorre/ai-skills --skill create-plan -g
+```
+
+Install all skills:
+
+```bash
+npx skills add Francescolatorre/ai-skills
 ```
