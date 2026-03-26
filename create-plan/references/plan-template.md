@@ -3,7 +3,7 @@
 Use this template as the output structure. Fill in the sections based on the discussed plan.
 Adapt section count and depth to the plan's complexity — this is a guide, not a straitjacket.
 
-**Single Source of Truth:** All open work lives in `docs/plan.md`. No scattered plan files per feature/bugfix/track.
+**Single Source of Truth:** All open work lives in `docs/plan.md`. Completed milestones are archived to `docs/plans/completed/<theme>.md`.
 
 ---
 
@@ -120,18 +120,18 @@ Alle Arbeitspakete, gruppiert nach maximal paralleler Ausführung:
 
 ## Completed
 
-One-liner per done item. Full detail sections are removed when a milestone is complete.
+One-liner per done item. Full detail sections are archived to `docs/plans/completed/<theme>.md`.
 
-| Milestone | Date | Summary |
-|---|---|---|
-| [ID.x] | [YYYY-MM-DD] | [Was wurde geliefert] |
+| Milestone | Date | Theme | Summary |
+|---|---|---|---|
+| [ID.x] | [YYYY-MM-DD] | [theme-name] | [Was wurde geliefert] |
 ```
 
 ---
 
 ## Template-Regeln
 
-1. **Single file** — All open work in `docs/plan.md`. When merging plans, consolidate into one DAG. Delete the source files.
+1. **Single active file** — All open work in `docs/plan.md`. Completed milestone details are archived to `docs/plans/completed/<theme>.md`. When merging plans, consolidate into one DAG.
 
 2. **Milestone-IDs** — Konsistentes Präfix verwenden (z.B. BF.1 für Bugfix, FC.1 für Feature). IDs durchnummerieren, nicht umbenennen.
 
@@ -147,7 +147,7 @@ One-liner per done item. Full detail sections are removed when a milestone is co
 
 8. **Scope-Tabelle** — Immer angeben, was v1/v2/v3 ist. Scope-Grenzen klar ziehen.
 
-9. **Completed milestones** — Remove the full detail section. Add a one-liner to the Completed table. The plan stays lean and focused on open work.
+9. **Completed milestones** — Remove the full detail section from `plan.md`. Archive it to `docs/plans/completed/<theme>.md` (append with completion date header). Add a one-liner with theme reference to the Completed table. The active plan stays lean and focused on open work.
 
 10. **Verified dates** — Prerequisites must have a date of last verification. Re-verify before starting dependent work. A stale ✅ is worse than an honest ⬜.
 

@@ -30,7 +30,16 @@ These are non-negotiable and define the quality of the output:
 
 ### 0. Single Source of Truth
 
-There is exactly **one plan file**: `docs/plan.md`. No scattered plan files per feature, bugfix, or track. All open work lives in one DAG so cross-cutting dependencies are visible. When a milestone is fully completed, remove its detailed section and add a one-liner to the `Completed` log at the bottom.
+There is exactly **one active plan file**: `docs/plan.md`. All open work lives in one DAG so cross-cutting dependencies are visible. When a milestone is fully completed, its detail section is archived to a theme-based file under `docs/plans/completed/` and a one-liner remains in the `Completed` table in `docs/plan.md`.
+
+**File structure:**
+```
+docs/
+  plan.md                        # Single active plan (all open milestones, one DAG)
+  plans/
+    completed/
+      <theme-name>.md            # Archived milestone details, grouped by theme
+```
 
 ### 1. Abstract before Concrete
 
@@ -96,9 +105,12 @@ Work through milestones. The plan is read-only during implementation — don't u
 ### Phase: Clean up
 **Only after user validation.** This is a separate, explicit step:
 1. Remove the completed milestone's detail section from `docs/plan.md`
-2. Add a one-liner to the `Completed` table (milestone ID, date, summary)
-3. Update the DAG (remove completed nodes, simplify arrows)
-4. Re-verify prerequisites of dependent milestones (update Verified dates)
+2. Archive the full detail section to `docs/plans/completed/<theme>.md` (create file if it doesn't exist, append if it does)
+3. Add a one-liner to the `Completed` table in `docs/plan.md` (milestone ID, date, summary, theme file reference)
+4. Update the DAG (remove completed nodes, simplify arrows)
+5. Re-verify prerequisites of dependent milestones (update Verified dates)
+
+**Theme files** group related milestones (e.g. `auth-system.md`, `reporting-dashboard.md`). Choose a descriptive, kebab-case name. Each theme file has a simple structure: a heading per milestone with the original detail section and completion date.
 
 **Never auto-clean.** Never assume a milestone is done because `make check` passes. The user decides when something is done.
 
@@ -118,7 +130,7 @@ Read `references/plan-template.md` for the exact output structure. Follow it clo
 
 Before presenting the plan, verify:
 
-- [ ] Single file: all open work is in `docs/plan.md`
+- [ ] Single active file: all open work is in `docs/plan.md`
 - [ ] Every milestone answers "what's usable after this?"
 - [ ] Types and contracts come before implementations
 - [ ] Every implementation task has a preceding test task (TDD)
@@ -131,5 +143,5 @@ Before presenting the plan, verify:
 - [ ] Abstract→concrete ordering holds within each milestone
 - [ ] Scope boundaries (v1/v2/v3) are explicit
 - [ ] Prerequisites have a Verified date (not just ✅)
-- [ ] Completed milestones are removed from detail sections, logged in Completed
+- [ ] Completed milestones are archived to `docs/plans/completed/<theme>.md` and logged in Completed table
 - [ ] No stale ✅ claims — verify against code before marking done
