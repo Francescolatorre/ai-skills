@@ -126,6 +126,8 @@ Work through milestones. The plan is read-only during implementation — don't u
 
 Read `references/plan-template.md` for the exact output structure. Follow it closely — the format is deliberate and optimized for readability and tracking.
 
+Read `references/completed-theme-example.md` for the archive file format. Each completed milestone keeps its full detail section with completion date, grouped by theme.
+
 ## Quality Checks
 
 Before presenting the plan, verify:
